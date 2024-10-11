@@ -32,6 +32,7 @@
               }
             ],
             "styles": [
+              "@angular/material/prebuilt-themes/magenta-violet.css",
               "src/styles.scss"
             ],
             "scripts": []
@@ -91,7 +92,10 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "@angular/material/prebuilt-themes/magenta-violet.css",
+              "src/styles.scss",
+              "node_modules/boostrap/dist/css/bootstrap.min.css",
+              "node_modules/boostrap/dist/css/bootstrap.css"
             ],
             "scripts": []
           }
@@ -100,6 +104,6 @@
     }
   },
   "cli": {
-    "analytics": "28a1c9c8-f62a-47eb-bc1b-d1d003a37e91"
+    "analytics": "fc4673f0-1b16-48d8-aa85-f9673df7f085"
   }
 }
