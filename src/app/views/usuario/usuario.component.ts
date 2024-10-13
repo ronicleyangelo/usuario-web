@@ -5,6 +5,8 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { UsuarioService } from '../../service/usuario.service';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { MatButtonModule } from '@angular/material/button';
+import { IconModule } from '../../icon/icon.module';
 
 export interface PeriodicElement {
   name: string;
@@ -34,7 +36,9 @@ const ELEMENT_DATA: PeriodicElement[] = [
     MatFormFieldModule,
     MatInputModule,
     MatTableModule,
-    HttpClientModule
+    MatButtonModule,
+    HttpClientModule,
+    IconModule
   ],
   providers:[
     HttpClient,
@@ -45,7 +49,7 @@ const ELEMENT_DATA: PeriodicElement[] = [
 })
 export class UsuarioComponent implements OnInit{
 
-  displayedColumns: string[] = ['nome', 'telefone', 'createdAt', 'updatedAt'];
+  displayedColumns: string[] = ['nome', 'telefone', 'createdAt', 'updatedAt', 'acao'];
   dataSource = new MatTableDataSource();
 
   constructor(
@@ -53,13 +57,18 @@ export class UsuarioComponent implements OnInit{
   ) {
 
   }
+
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
+
   ngOnInit(): void {
     this.usuarioService.getListAll().subscribe(res => {
       this.dataSource.data = res;
     });
   }
+ openModal() {
+  
+ }
 }
