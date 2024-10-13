@@ -35,7 +35,8 @@
               "@angular/material/prebuilt-themes/magenta-violet.css",
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "sourceMap": false
           },
           "configurations": {
             "production": {
@@ -63,6 +64,9 @@
                   "with": "src/environments/environment.development.ts"
                 }
               ]
+            },
+            "debug": {
+              "sourceMap": false
             }
           },
           "defaultConfiguration": "production"
