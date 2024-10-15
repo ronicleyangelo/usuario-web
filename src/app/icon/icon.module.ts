@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontawesome';
-import { faB, faEdit, faInfo, fas, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faB, faEdit, faInfo, faRegistered, fas, faTrash } from '@fortawesome/free-solid-svg-icons';
 @NgModule({
     exports: [
         FontAwesomeModule
@@ -10,6 +10,6 @@ import { faB, faEdit, faInfo, fas, faTrash } from '@fortawesome/free-solid-svg-i
 export class IconModule {
     constructor(library: FaIconLibrary) {
         library.addIconPacks(fas)
-        library.addIcons(faB, faInfo, faTrash, faEdit,);
+        library.addIcons(faB, faInfo, faTrash, faEdit, faRegistered);
     }
 }
