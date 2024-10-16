@@ -10,6 +10,7 @@ import { IconModule } from '../../icon/icon.module';
 import { Usuario } from '../../interface/usuario';
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { AdicionarUsuarioComponent } from './adicionar-usuario/adicionar-usuario.component';
+import { Subscription } from 'rxjs';
 export interface PeriodicElement {
   name: string;
   position: number;
@@ -55,6 +56,8 @@ export class UsuarioComponent implements OnInit {
   displayedColumns: string[] = ['nome', 'email', 'telefone', 'createdAt', 'updatedAt', 'acao'];
   dataSource = new MatTableDataSource();
   bsModalRef!: BsModalRef
+  subscriptions = new Subscription();
+
   constructor(
     private usuarioService: UsuarioService,
     private modalService: BsModalService
@@ -78,13 +81,15 @@ export class UsuarioComponent implements OnInit {
   }
 
   openModal() {
-    const initialState: ModalOptions = {
-      initialState: {
-        list: ['Open a modal with component', 'Pass your data', 'Do something else', '...'],
-        title: 'Modal with component',
-      }
-    };
-    this.bsModalRef = this.modalService.show(AdicionarUsuarioComponent, initialState);
+    this.bsModalRef = this.modalService.show(AdicionarUsuarioComponent, {class: 'modal-lg'});
+    if (this.bsModalRef?.onHidden) {
+      this.subscriptions.add(
+        this.bsModalRef.onHidden.subscribe((reason: string | any) => {
+          this.listUsuario()
+          console.log("modal Fechou")
+        })
+      );
+    }
   }
 
   deleteUsuario(usuario: Usuario) {
