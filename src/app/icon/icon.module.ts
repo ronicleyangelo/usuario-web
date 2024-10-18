@@ -11,7 +11,7 @@ import { far } from '@fortawesome/free-regular-svg-icons';
 export class IconModule {
 
     constructor(library: FaIconLibrary, faConfig: FaConfig) {
-        faConfig.defaultPrefix = 'fas';  // Definindo o prefixo padrão
+        faConfig.defaultPrefix = 'far';  // Definindo o prefixo padrão
         library.addIconPacks(fas, far); 
         library.addIcons(faB, faInfo, faTrash, faEdit, faRegistered);  // Adicionando ícones individuais
     }

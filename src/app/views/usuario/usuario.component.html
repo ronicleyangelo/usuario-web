@@ -5,8 +5,8 @@
       <input matInput (keyup)="applyFilter($event)" placeholder="Ex. Felipe" #input>
     </mat-form-field>
 
-    <div class="">
-      <button type="button" mat-stroked-button (click)="openModal()">
+    <div>
+      <button type="button" mat-stroked-button (click)="openModal(false)">
         <fa-icon [icon]="['fas', 'cada']"></fa-icon>
         Cadastro
       </button>
@@ -46,7 +46,7 @@
     <ng-container matColumnDef="acao">
       <th mat-header-cell *matHeaderCellDef> acao </th>
       <td mat-cell *matCellDef="let element">
-        <button type="button" mat-stroked-button>
+        <button type="button" mat-stroked-button (click)="openModal(true, element)">
           <fa-icon [icon]="['fas','edit']"></fa-icon>
         </button>
         <button type="button" mat-stroked-button (click)="deleteUsuario(element)">

@@ -61,13 +61,20 @@ export class UsuarioComponent implements OnInit {
     });
   }
 
-  openModal() {
-    this.bsModalRef = this.modalService.show(AdicionarUsuarioComponent, {class: 'modal-lg'});
+  openModal(isEdit?: boolean, dados?: Usuario) {
+    const initialState: ModalOptions =  {
+      initialState: {
+        isEdit,
+        dados 
+      },
+      class: 'modal-lg'
+    }
+
+    this.bsModalRef = this.modalService.show(AdicionarUsuarioComponent, initialState);
     if (this.bsModalRef?.onHidden) {
       this.subscriptions.add(
         this.bsModalRef.onHidden.subscribe((reason: string | any) => {
           this.listUsuario()
-          console.log("modal Fechou")
         })
       );
     }

@@ -29,4 +29,8 @@ export class UsuarioService {
   public delete(usuario: Usuario) {
     return this.http.delete<Usuario>(`${this.API_URL}/${usuario.id}`).pipe()
   }
+
+  public update(usuario: Usuario) : Observable<any> {
+    return this.http.put<any>(`${this.API_URL}/${usuario.id}`,  usuario)
+  }
 }
