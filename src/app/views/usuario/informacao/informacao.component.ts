@@ -4,6 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatInputModule } from '@angular/material/input';
+import { Usuario } from '../../../interface/usuario';
 
 @Component({
   selector: 'app-informacao',
@@ -21,13 +22,14 @@ export class InformacaoComponent implements OnInit {
   public readonly isDisabled: boolean = true
   public readonly initialState: ModalOptions = {};
   public dados!: any
+  response!: Usuario
   constructor(
     public bsModalRef: BsModalRef
   ) {
 
   }
   ngOnInit(): void {
-    this.initialState ?? {}
-    this.dados = this.initialState?.initialState
+    this.response ?? {}
+    console.log("resultado", this.response)
   }
 }

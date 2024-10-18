@@ -55,17 +55,17 @@ export class UsuarioComponent implements OnInit {
     this.listUsuario()
   }
 
-  listUsuario(){
+  listUsuario() {
     this.usuarioService.getListAll().subscribe(res => {
       this.dataSource.data = res;
     });
   }
 
   openModal(isEdit?: boolean, dados?: Usuario) {
-    const initialState: ModalOptions =  {
+    const initialState: ModalOptions = {
       initialState: {
         isEdit,
-        dados 
+        dados
       },
       class: 'modal-lg'
     }
@@ -90,19 +90,6 @@ export class UsuarioComponent implements OnInit {
   }
 
   informacao(usuario: Usuario) {
-    const initialState: ModalOptions = {
-      initialState: {
-        initialState: usuario
-      }
-    }
-    this.bsModalRef = this.modalService.show(InformacaoComponent, {class: 'modal-lg', initialState});
-    if (this.bsModalRef?.onHidden) {
-      this.subscriptions.add(
-        this.bsModalRef.onHidden.subscribe((reason: string | any) => {
-          this.listUsuario()
-          console.log("modal Fechou")
-        })
-      );
-    }
+    this.usuarioService.changedUsuario(usuario)
   }
 }
