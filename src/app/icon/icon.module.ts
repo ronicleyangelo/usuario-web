@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
-import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontawesome';
-import { faB, faEdit, faInfo, faRegistered, fas, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeModule, FaIconLibrary, FaConfig } from '@fortawesome/angular-fontawesome';
+import { faB, faEdit, faInfo, faR, faRegistered, fas, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { far } from '@fortawesome/free-regular-svg-icons';
 @NgModule({
     exports: [
         FontAwesomeModule
@@ -8,8 +9,11 @@ import { faB, faEdit, faInfo, faRegistered, fas, faTrash } from '@fortawesome/fr
 })
 
 export class IconModule {
-    constructor(library: FaIconLibrary) {
-        library.addIconPacks(fas)
-        library.addIcons(faB, faInfo, faTrash, faEdit, faRegistered);
+
+    constructor(library: FaIconLibrary, faConfig: FaConfig) {
+        faConfig.defaultPrefix = 'fas';  // Definindo o prefixo padrão
+        library.addIconPacks(fas, far); 
+        library.addIcons(faB, faInfo, faTrash, faEdit, faRegistered);  // Adicionando ícones individuais
     }
+    
 }

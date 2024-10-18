@@ -11,6 +11,7 @@ import { Usuario } from '../../interface/usuario';
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { AdicionarUsuarioComponent } from './adicionar-usuario/adicionar-usuario.component';
 import { Subscription } from 'rxjs';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 export interface PeriodicElement {
   name: string;
   position: number;
@@ -41,7 +42,7 @@ const ELEMENT_DATA: PeriodicElement[] = [
     MatTableModule,
     MatButtonModule,
     HttpClientModule,
-    IconModule  
+    IconModule
   ],
   providers: [
     HttpClient,

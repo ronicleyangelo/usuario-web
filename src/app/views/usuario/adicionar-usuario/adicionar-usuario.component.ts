@@ -10,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { UsuarioService } from '../../../service/usuario.service';
 import { Usuario } from '../../../interface/usuario';
 import { BsModalRef } from 'ngx-bootstrap/modal';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 @Component({
   selector: 'app-adicionar-usuario',
   standalone: true,
@@ -17,7 +18,6 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
-    IconModule,
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
