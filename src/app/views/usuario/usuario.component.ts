@@ -2,7 +2,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { UsuarioService } from '../../service/usuario.service';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { MatButtonModule } from '@angular/material/button';
@@ -11,7 +11,7 @@ import { Usuario } from '../../interface/usuario';
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { AdicionarUsuarioComponent } from './adicionar-usuario/adicionar-usuario.component';
 import { Subscription } from 'rxjs';
-import { InformacaoComponent } from './informacao/informacao.component';
+import { InformacaoComponent } from './information/informacao.component';
 @Component({
   selector: 'app-usuario',
   standalone: true,
@@ -37,9 +37,8 @@ export class UsuarioComponent implements OnInit {
   displayedColumns: string[] = ['nome', 'email', 'telefone', 'createdAt', 'updatedAt', 'acao'];
   dataSource = new MatTableDataSource();
   subscriptions = new Subscription();
-
+  private readonly _usuarioService = inject(UsuarioService)
   constructor(
-    private usuarioService: UsuarioService,
     private modalService: BsModalService,
     public bsModalRef: BsModalRef
   ) {
@@ -56,7 +55,7 @@ export class UsuarioComponent implements OnInit {
   }
 
   listUsuario() {
-    this.usuarioService.getListAll().subscribe(res => {
+    this._usuarioService.getListAll().subscribe(res => {
       this.dataSource.data = res;
     });
   }
@@ -81,15 +80,14 @@ export class UsuarioComponent implements OnInit {
   }
 
   deleteUsuario(usuario: Usuario) {
-    this.usuarioService.delete(usuario).subscribe({
+    this._usuarioService.delete(usuario).subscribe({
       next: (_) => {
-        console.log("dados deltado ", _)
         this.listUsuario()
       }
     })
   }
 
   informacao(usuario: Usuario) {
-    this.usuarioService.changedUsuario(usuario)
+    this._usuarioService.changedInformacaoUsuario(usuario)
   }
 }

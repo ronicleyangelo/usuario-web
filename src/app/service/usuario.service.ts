@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { map, Observable, Subject, Subscription, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
-import { InformacaoComponent } from '../views/usuario/informacao/informacao.component';
+import { InformacaoComponent } from '../views/usuario/information/informacao.component';
 
 @Injectable({
   providedIn: 'root'
@@ -19,7 +19,7 @@ export class UsuarioService {
     private http: HttpClient,
     private bsModalRef: BsModalRef,
     private modalService: BsModalService
-  ) { 
+  ) {
 
   }
 
@@ -40,25 +40,27 @@ export class UsuarioService {
     return this.http.put<any>(`${this.API_URL}/${usuario.id}`,  usuario)
   }
 
-  public changedUsuario(usuario: Usuario) {
+  public changedInformacaoUsuario(usuario: Usuario) {
     this.userChanged.next(usuario)
+    this.openModalInformation(usuario)
+  }
+
+  private openModalInformation(usuario: Usuario) {
     const initialState: ModalOptions = {
       initialState: {
         response: usuario
       },
       class: "modal-lg"
     };
-  
-    // Exibe o modal com o estado inicial
+
     this.bsModalRef = this.modalService.show(InformacaoComponent, initialState);
 
     if (this.bsModalRef?.onHidden) {
       this.subscriptions.add(
-        this.bsModalRef.onHidden.subscribe((reason: string | any) => {
-          console.log("modal Fechou")
-        })
+        this.bsModalRef.onHidden
       );
     }
   }
-  
+
+
 }

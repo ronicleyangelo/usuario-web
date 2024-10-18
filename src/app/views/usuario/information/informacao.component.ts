@@ -7,7 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { Usuario } from '../../../interface/usuario';
 
 @Component({
-  selector: 'app-informacao',
+  selector: 'app-information',
   standalone: true,
   imports: [
     CommonModule,
