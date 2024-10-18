@@ -39,9 +39,9 @@ export class AdicionarUsuarioComponent implements AfterViewInit{
   ) {
     this.forms = new UntypedFormGroup({
       nome: new UntypedFormControl("", [Validators.required]),
-      email: new UntypedFormControl("", [Validators.required]),
+      email: new UntypedFormControl("", [Validators.required, Validators.email]),
       telefone: new UntypedFormControl("", [Validators.required]),
-      password: new UntypedFormControl("", [Validators.required]),
+      password: new UntypedFormControl("", [Validators.required, Validators.minLength(6)]),
     })
   }
 
