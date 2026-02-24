@@ -1,4 +1,50 @@
-// .filter-usuario > input {
-//     // color: azure;
-//     background-color: aquamarine;
-// }
+.usuario-page {
+	padding: 20px;
+}
+
+.usuario-card {
+	max-width: 1200px;
+	margin: 24px auto;
+}
+
+.card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: 0;
+}
+
+.header-actions button {
+	display: flex;
+	align-items: center;
+}
+
+.header-actions fa-icon {
+	margin-right: 8px;
+}
+
+.toolbar-row {
+	display: flex;
+	justify-content: flex-start;
+	padding: 12px 0;
+}
+
+.filter-usuario {
+	width: 340px;
+}
+
+.table-wrapper {
+	overflow-x: auto;
+}
+
+.usuario-table th.mat-header-cell {
+	font-weight: 600;
+}
+
+td.mat-cell button {
+	margin-right: 6px;
+}
+
+.mat-elevation-z8 {
+	background: white;
+}

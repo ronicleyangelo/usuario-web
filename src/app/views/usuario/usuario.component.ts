@@ -6,6 +6,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import { UsuarioService } from '../../service/usuario.service';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { IconModule } from '../../icon/icon.module';
 import { Usuario } from '../../interface/usuario';
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
@@ -21,13 +22,9 @@ import { InformacaoComponent } from './information/informacao.component';
     MatInputModule,
     MatTableModule,
     MatButtonModule,
+    MatCardModule,
     HttpClientModule,
     IconModule
-  ],
-  providers: [
-    HttpClient,
-    UsuarioService,
-    BsModalService
   ],
   templateUrl: './usuario.component.html',
   styleUrl: './usuario.component.scss'
@@ -88,6 +85,16 @@ export class UsuarioComponent implements OnInit {
   }
 
   informacao(usuario: Usuario) {
+    // emitir mudança para interessados
     this._usuarioService.changedInformacaoUsuario(usuario)
+
+    const initialState: ModalOptions = {
+      initialState: {
+        response: usuario
+      },
+      class: 'modal-lg'
+    };
+
+    this.bsModalRef = this.modalService.show(InformacaoComponent, initialState);
   }
 }

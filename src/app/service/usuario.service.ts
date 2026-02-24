@@ -16,9 +16,7 @@ export class UsuarioService {
   readonly userChanged = new Subject<Usuario>();
   private readonly subscriptions = new Subscription();
   constructor(
-    private http: HttpClient,
-    private bsModalRef: BsModalRef,
-    private modalService: BsModalService
+    private http: HttpClient
   ) {
 
   }
@@ -42,24 +40,6 @@ export class UsuarioService {
 
   public changedInformacaoUsuario(usuario: Usuario) {
     this.userChanged.next(usuario)
-    this.openModalInformation(usuario)
-  }
-
-  private openModalInformation(usuario: Usuario) {
-    const initialState: ModalOptions = {
-      initialState: {
-        response: usuario
-      },
-      class: "modal-lg"
-    };
-
-    this.bsModalRef = this.modalService.show(InformacaoComponent, initialState);
-
-    if (this.bsModalRef?.onHidden) {
-      this.subscriptions.add(
-        this.bsModalRef.onHidden
-      );
-    }
   }
 
 

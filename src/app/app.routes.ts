@@ -3,7 +3,11 @@ export const routes: Routes = [
     {
         path: "",
         pathMatch: "full",
-        redirectTo: "main",
+        redirectTo: "usuario",
+    },
+    {
+        path: '**',
+        redirectTo: 'usuario'
     },
     {
         path: "usuario",
